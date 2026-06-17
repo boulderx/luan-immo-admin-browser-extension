@@ -1,0 +1,13 @@
+{
+  "name": "luan-immo-admin-browser-extension",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "pack": "node scripts/build.js --pack",
+    "clean": "node -e \"require('fs').rmSync('dist', {recursive: true, force: true})\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

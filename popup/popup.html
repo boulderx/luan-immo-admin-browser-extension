@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <span class="header-title">Luan Immo Importer</span>
+    <button class="btn-icon" id="btnSettings" title="Einstellungen">⚙</button>
+  </div>
+
+  <!-- Portal bar (shown when on a supported portal) -->
+  <div class="portal-bar" id="portalBar" style="display:none">
+    <span class="portal-badge" id="portalBadge"></span>
+    <span class="portal-url" id="portalUrl"></span>
+  </div>
+
+  <!-- State: unsupported -->
+  <div class="state active" id="stateUnsupported">
+    <div class="empty-state">
+      <div class="icon">🏠</div>
+      <strong>Kein unterstütztes Portal</strong>
+      <small>Öffne eine Immobilie auf ImmoScout24, Immowelt oder Kleinanzeigen.</small>
+    </div>
+  </div>
+
+  <!-- State: ready -->
+  <div class="state" id="stateReady">
+    <div class="ready-body">
+      <button class="btn btn-primary" id="btnScrape" style="width:100%">Daten laden</button>
+    </div>
+  </div>
+
+  <!-- State: loading -->
+  <div class="state" id="stateLoading">
+    <div class="loading-body">
+      <div class="spinner"></div>
+      <div>Daten werden geladen…</div>
+    </div>
+  </div>
+
+  <!-- State: preview -->
+  <div class="state" id="statePreview">
+    <div class="preview-body">
+      <!-- Type + Status in one row -->
+      <div style="display:grid; grid-template-columns:80px 1fr 80px 1fr; gap:6px; margin-bottom:8px; align-items:center">
+        <span class="field-label">Typ</span>
+        <select id="fieldType" class="field-input">
+          <option value="etw">ETW</option>
+          <option value="haus">Haus</option>
+          <option value="mfh">MFH</option>
+        </select>
+        <span class="field-label">Status</span>
+        <select id="fieldStatus" class="field-input">
+          <option value="check">Prüfen</option>
+          <option value="view">Besichtigen</option>
+          <option value="close">Abschließen</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Straße</span>
+        <input type="text" id="fieldStreet" class="field-input" placeholder="optional">
+      </div>
+
+      <div style="display:grid; grid-template-columns:80px 90px 1fr; gap:6px; margin-bottom:8px; align-items:center">
+        <span class="field-label">PLZ / Ort</span>
+        <input type="text" id="fieldZip" class="field-input" placeholder="PLZ *" maxlength="10">
+        <input type="text" id="fieldCity" class="field-input" placeholder="Stadt *">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Preis (€)</span>
+        <input type="number" id="fieldPrice" class="field-input" placeholder="optional">
+      </div>
+
+      <div style="display:grid; grid-template-columns:80px 1fr 80px 1fr; gap:6px; margin-bottom:8px; align-items:center">
+        <span class="field-label">Fläche m²</span>
+        <input type="number" id="fieldSize" class="field-input" placeholder="optional">
+        <span class="field-label">Zimmer</span>
+        <input type="text" id="fieldRooms" class="field-input" placeholder="z.B. 3,5">
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">Baujahr</span>
+        <input type="number" id="fieldYear" class="field-input" placeholder="optional">
+      </div>
+    </div>
+
+    <div class="actions-bar">
+      <button class="btn btn-secondary" id="btnBack">← Zurück</button>
+      <button class="btn btn-primary" id="btnImport">Importieren</button>
+    </div>
+  </div>
+
+  <!-- State: importing -->
+  <div class="state" id="stateImporting">
+    <div class="loading-body">
+      <div class="spinner"></div>
+      <div>Wird importiert…</div>
+    </div>
+  </div>
+
+  <!-- State: success -->
+  <div class="state" id="stateSuccess">
+    <div class="success-body">
+      <div class="success-icon">✓</div>
+      <strong>Erfolgreich importiert!</strong>
+      <a id="linkProperty" href="#" target="_blank" class="btn-link">Objekt in Luan Immo öffnen →</a>
+    </div>
+  </div>
+
+  <!-- State: error -->
+  <div class="state" id="stateError">
+    <div class="error-body">
+      <div class="error-icon">⚠️</div>
+      <div class="error-message" id="errorMessage"></div>
+      <button class="btn btn-secondary" id="btnRetry">Nochmal versuchen</button>
+    </div>
+  </div>
+
+  <!-- Config warning (shown when API not configured) -->
+  <div class="config-warning" id="configWarning">
+    ⚙ API nicht konfiguriert. <a id="btnConfigLink">Jetzt einrichten →</a>
+  </div>
+
+  <!-- Debug modal -->
+  <div class="debug-backdrop" id="debugBackdrop">
+    <div class="debug-modal">
+      <div class="debug-header">
+        <span>Debug: Gescrapte Daten</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn-icon" id="btnDebugCopy" title="Kopieren">⎘</button>
+          <button class="btn-icon" id="btnDebugClose" title="Schließen">✕</button>
+        </div>
+      </div>
+      <pre id="debugJson" class="debug-json"></pre>
+      <div class="debug-footer">
+        <button class="btn btn-primary" id="btnDebugProceed">Weiter zum Formular →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
